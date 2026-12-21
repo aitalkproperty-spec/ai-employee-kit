@@ -1,0 +1,13 @@
+# 更新说明（给 Codex 看的）
+
+学员说「帮我更新」或「Update my kit」时，照下面做。用学员的语言（华语或英文）；每一步做之前，先告诉学员你要做什么。
+
+1. **拿最新的装备包。** 把 https://github.com/aitalkproperty-spec/ai-employee-kit 下载到一个临时文件夹。
+2. **换我们自己的东西。** 用新的 `kit/.agents/skills/save-and-fetch` 和 `kit/.agents/skills/get-to-know-me`，换掉项目 `.agents/skills/` 里的旧版本。
+3. **工作守则。** 把新的 `kit/AGENTS.md` 跟项目的 `AGENTS.md` 比一比。有不一样的地方，讲给学员听，问他要不要换。学员自己改过的地方，不要盖掉。
+4. **更新四样工具。** Superpowers（https://github.com/obra/superpowers）、HyperFrames（https://github.com/heygen-com/hyperframes）、ponytail（https://github.com/DietrichGebert/ponytail）、grill-me（https://github.com/mattpocock/skills 的 skills/productivity/grill-me），从官方的地方拿最新版，换掉项目里的旧版本，连同 LICENSE。缓存照 SETUP.md 第 4 步，放在可写的临时文件夹。
+5. **存进项目。** 提交，说明写「更新 AI 员工装备包」，直接推到 `main`。
+6. **学员的东西一律不动。** Google Drive 里的「我的资料」，还有 AI-Employee 里所有的文件，不要改、不要删、不要搬。
+7. **结束。** 告诉学员更新了什么，请他去这个工作环境的设定，按一次「Save and publish」。
+
+出错的时候，照 SETUP.md 里「做事的规矩」做。
