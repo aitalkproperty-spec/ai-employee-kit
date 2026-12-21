@@ -14,6 +14,8 @@ You can talk to it in English or Chinese; it answers in your language.
 
 ## Before you start (use one Google account for everything)
 
+We suggest you first open a Gmail just for your business and use it for everything below: once Google Drive is connected, the AI can see your whole Drive.
+
 1. ChatGPT: sign up with Google and subscribe to Plus.
 2. ChatGPT → Plugins → connect Google Drive (turn on Drive only).
 3. GitHub: sign up for a free account with Google.
@@ -44,11 +46,14 @@ Get to know me. First read AGENTS.md in the ai-employee project, then follow ai-
 
 ## Updating
 
-Open a chat in your environment and paste this:
+1. ChatGPT settings → Codex Cloud → the "⋯" next to your environment → **Continue setup**.
+2. It opens a setup chat. When it is ready, paste this and send it:
 
 ```
 Please open https://github.com/aitalkproperty-spec/ai-employee-kit, read UPDATE.md, and update my kit.
 ```
+
+3. When it is done, press "Save and publish". **Don't skip this**: your environment runs the copy saved last time, so without it new chats still use the old kit.
 
 Updating never touches your profile or files in Google Drive.
 
