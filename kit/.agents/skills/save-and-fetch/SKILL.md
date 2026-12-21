@@ -33,4 +33,4 @@ description: 学员说「存起来」「帮我存」「存进 Google Drive」「
 
 ## 两个对话
 
-manager 和 executive 两个对话用的是同一个 Google Drive。manager 那边定好、存起来的东西，在 executive 那边说「拿出……」就拿得到。
+Manager 和 Executive 两个对话用的是同一个 Google Drive。Manager 那边定好、存起来的东西，在 Executive 那边说「拿出……」（Get … out）就拿得到。
