@@ -23,7 +23,7 @@ English: [README.en.md](README.en.md)
 
 1. 在 GitHub 开一个新的项目，名字就叫 `ai-employee`（后面固定的那段话会用到这个名字），一定选 **Private**，打开 Add README。
 2. ChatGPT 设定 → Codex Cloud → Create environment → Connect GitHub → 在 GitHub 选 **Only select repositories**，只选这个项目 → 回到 ChatGPT 勾这个项目 → Get started。
-3. 它会开一个设定对话，自己先检查一遍（这一次用的是 Astra）。等它检查完，按下面的模型按钮，改成 GPT-6.2 Sol，力度拉到 High（第三格），再把下面这段话贴进去，按发送：
+3. 它会开一个设定对话，自己先检查一遍（这一次用的是 Astra）。等它检查完，按下面的模型按钮，改成 GPT-6.2 Sol，力度拉到写着 High，再把下面这段话贴进去，按发送：
 
 ```
 请打开 https://github.com/aitalkproperty-spec/ai-employee-kit ，读里面的 SETUP.md，照着帮我把 AI 员工装备包装进这个工作环境。每一步做之前，先用简单的中文告诉我你要做什么。

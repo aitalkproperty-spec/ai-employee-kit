@@ -25,7 +25,7 @@ We suggest you first open a Gmail just for your business and use it for everythi
 
 1. On GitHub, create a new project named exactly `ai-employee` (the fixed paragraphs below use this name). Choose **Private** and turn on Add README.
 2. ChatGPT settings → Codex Cloud → Create environment → Connect GitHub → on GitHub choose **Only select repositories** and pick only this project → back in ChatGPT, tick this project → Get started.
-3. It opens a setup chat and runs a check by itself (on Astra). When the check is done, press the model button below, choose GPT-6.2 Sol and drag the effort to High (the third step), then paste this paragraph and send it:
+3. It opens a setup chat and runs a check by itself (on Astra). When the check is done, press the model button below, choose GPT-6.2 Sol and drag the effort until it says High, then paste this paragraph and send it:
 
 ```
 Please open https://github.com/aitalkproperty-spec/ai-employee-kit, read SETUP.md, and follow it to install the AI Employee Kit in this environment. Before each step, tell me in simple English what you are going to do.
