@@ -12,6 +12,8 @@ English: [README.en.md](README.en.md)
 
 ## 开始之前（全部用同一个 Google 户口）
 
+建议先开一个专门做生意用的 Gmail，下面全部用它：连上 Google Drive 以后，AI 看得到整个 Drive。
+
 1. ChatGPT：用 Google 注册，订阅 Plus。
 2. ChatGPT → Plugins → 连 Google Drive（只开 Drive）。
 3. GitHub：用 Google 注册免费户口。
@@ -43,11 +45,14 @@ English: [README.en.md](README.en.md)
 
 ## 更新
 
-在你的工作环境开一个对话，贴这一段：
+1. ChatGPT 设定 → Codex Cloud → 你的工作环境右边的「⋯」→ **Continue setup**。
+2. 它会开一个设定对话。等它准备好，贴这一段，按发送：
 
 ```
 请打开 https://github.com/aitalkproperty-spec/ai-employee-kit ，读 UPDATE.md，帮我更新。
 ```
+
+3. 更新完，按对话下面的「Save and publish」。**一定要按**：你的工作环境用的是上次存的版本，没按的话，新的对话还是用旧的。
 
 你在 Google Drive 的资料和文件，更新时不会动。
 
