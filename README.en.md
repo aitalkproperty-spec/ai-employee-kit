@@ -59,7 +59,7 @@ Updating never touches your profile or files in Google Drive.
 
 ## Your data
 
-Your profile (「我的资料」) and everything you save stay in your own Google Drive, and your GitHub project is Private. This public project holds nobody's data.
+Your profile (My Profile) and everything you save stay in your own Google Drive, and your GitHub project is Private. This public project holds nobody's data.
 
 ## Not included
 
