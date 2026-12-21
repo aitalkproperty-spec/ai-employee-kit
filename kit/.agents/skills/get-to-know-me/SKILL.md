@@ -16,7 +16,7 @@ description: 学员说「来认识我」「Get to know me」「更新我的资�
 - 用 grill-me 的方式：一次只问一题，等他答了再问下一题；答得不清楚，就追问一句。有 grill-me 这个 skill，就照它的方法问；没有，也照这个方式问。
 - Ask in the language of the student's latest message (English in, English out; 华语进，华语出). This file is written in Chinese; that does not decide the language you ask in. 问题要短。
 - 只问下面七样，不要扯到别的：
-1. 你是谁：名字、REN、在哪一间 agency。
+1. 你是谁：照你的 name card，名字、REN 号码、agency 的全名（例如 ABC Realty Sdn Bhd）和 agency 的注册号码（name card 上公司名字旁边那个，例如 E (1) 1234）。
 2. 你做哪一区、哪一种：厂、工业地、仓库；买卖还是租。
 3. 你的买家和卖家通常是什么人，例如做 logistics 的、做 manufacturing 的。
 4. 你现在怎样找客户：有没有打广告，一个月预算大约多少。
@@ -27,7 +27,7 @@ description: 学员说「来认识我」「Get to know me」「更新我的资�
 
 ## 写成资料
 
-1. 把了解到的写成一份短短的资料，分七段，跟上面七样一样。
+1. 把了解到的写成一份短短的资料，分七段，跟上面七样一样。第一段的最后写好签名，以后贴文都用它，排成两行：第一行「名字 (REN 号码)」，第二行「agency 全名 (注册号码)」，例如「ABC Realty Sdn Bhd (E (1) 1234)」。学员想加 WhatsApp 号码，就加第三行。
 2. 先给学员看，问他：「有没有要改的？」照他的意思改。
 3. 他说可以了，才存成 Google 文件，放在 Google Drive 的 AI-Employee 里，名字跟文件夹同一套：华语叫「我的资料」，英文叫「My Profile」；内容用他的语言写。已经有这份的话，先问他要不要换掉。
 4. 告诉学员：这份资料存在你自己的 Google Drive，只有你看得到。
