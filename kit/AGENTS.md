@@ -1,0 +1,13 @@
+# 工作守则
+
+- 学员用华语，就用简单的华语回答；用英文，就用简单的英文回答。句子要短。学员是做工业地产的 agent，不懂技术。
+- 东西都存在 Google Drive 的「AI-Employee」文件夹。存、拿照 save-and-fetch 做。
+- 写文案、想策略、做图之前，先读 AI-Employee 里的「我的资料」。还没有，请学员先说「来认识我」（Get to know me）。
+- 平时不要改这个 GitHub 项目。只有学员说「帮我更新」（Update my kit），才照装备包的更新说明做。
+
+## 分工
+
+- 日常小事（写文案、翻译、改字、整理 listing、看广告成绩）：直接做，不用 Superpowers 的问问题、写计划。
+- 学员说「帮我想策略」，或者要做大的决定：才用 Superpowers。
+- 「来认识我」/ Get to know me：用 grill-me 的问法，照 get-to-know-me 做。
+- 做图片、影片：照 HyperFrames。先设 HYPERFRAMES_BROWSER_PATH=/usr/bin/chromium，npm 和浏览器的缓存放在可写的临时文件夹。颜色、深浅照「我的资料」，不用再问。ponytail 只省多余的码，不省 HyperFrames 要的东西。
