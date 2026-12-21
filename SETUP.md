@@ -27,7 +27,7 @@
 
 6. **存进项目。** 把上面放进去的东西提交，说明写「安装 AI 员工装备包」，直接推到 `main`。推不上去的话，停下来讲清楚原因（多半是 GitHub 的权限），不要改用别的方法。如果用了 `_kit-source/`，提交里不要包括它。
 
-7. **准备 Google Drive。** 如果这个对话用得到 Google Drive，就在学员的 Google Drive 开一个「AI-Employee」文件夹，里面开：`文案`、`图片和影片`、`listing`、`客户`、`广告报告`。已经有的就留着用。只在 AI-Employee 里面动，Drive 里其他的东西不碰。工作环境的设定对话常常用不到 Google Drive，这时不用停：跳过这一步，第一个新对话「来认识我」会把文件夹开好。
+7. **准备 Google Drive。** 如果这个对话用得到 Google Drive，就在学员的 Google Drive 开一个「AI-Employee」文件夹，里面开五个文件夹，名字跟着学员的语言：英文是 `Captions`、`Images & Videos`、`Listings`、`Clients`、`Ad Reports`；华语是 `文案`、`图片和影片`、`listing`、`客户`、`广告报告`。已经有的就留着用。只在 AI-Employee 里面动，Drive 里其他的东西不碰。工作环境的设定对话常常用不到 Google Drive，这时不用停：跳过这一步，第一个新对话「来认识我」会把文件夹开好。
 
 8. **结束。** 用学员的语言告诉学员：
 - 装好了什么，有什么没装到。
