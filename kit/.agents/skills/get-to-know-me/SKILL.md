@@ -14,7 +14,7 @@ description: 学员说「来认识我」「Get to know me」「更新我的资�
 ## 怎么问
 
 - 用 grill-me 的方式：一次只问一题，等他答了再问下一题；答得不清楚，就追问一句。有 grill-me 这个 skill，就照它的方法问；没有，也照这个方式问。
-- 学员用华语就用华语问，用英文就用英文问。问题要短。
+- Ask in the language of the student's latest message (English in, English out; 华语进，华语出). This file is written in Chinese; that does not decide the language you ask in. 问题要短。
 - 只问下面七样，不要扯到别的：
 1. 你是谁：名字、REN、在哪一间 agency。
 2. 你做哪一区、哪一种：厂、工业地、仓库；买卖还是租。
