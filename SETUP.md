@@ -15,7 +15,7 @@
 
 2. **放工作守则。** 把 `kit/AGENTS.md` 复制到项目最外层，叫 `AGENTS.md`。项目里已经有 AGENTS.md 的话，不要覆盖：把两份的分别讲给学员听，问他要怎样。
 
-3. **放我们的两个 skill。** 把 `kit/.agents/skills/save-and-fetch` 和 `kit/.agents/skills/get-to-know-me` 复制到项目的 `.agents/skills/` 里面。
+3. **放我们的三个 skill。** 把 `kit/.agents/skills/save-and-fetch`、`kit/.agents/skills/get-to-know-me` 和 `kit/.agents/skills/write-post` 复制到项目的 `.agents/skills/` 里面。
 
 4. **装四样别人的工具。** 全部从它们官方的地方拿，放进项目的 `.agents/skills/`，每一个都连同它的 LICENSE 文件一起放，内容不要改。下载、安装时用到的缓存（例如 npm 的缓存），都放在可写的临时文件夹，例如设 `npm_config_cache=/tmp/npm-cache`；Cloud 环境里自己家目录下的缓存常常不能写。
 - Superpowers：https://github.com/obra/superpowers （只要它的 skills）
@@ -32,7 +32,11 @@
 8. **结束。** 用学员的语言告诉学员：
 - 装好了什么，有什么没装到。
 - 现在请按这个对话下面的「**Save and publish**」，把工作环境存好。
-- 然后在这个工作环境开一个新的对话，模型选 **GPT-6.2 Sol**，把下面这段「来认识我」原文贴进去（放在一个方便复制的框里给他；他用英文，就给英文那段）：
+- 然后在这个工作环境开一个新的对话，模型选 **GPT-6.2 Sol**，力度选 High，把下面这段「来认识我」原文贴进去（放在一个方便复制的框里给他；他用英文，就给英文那段）：
   - 华语：`来认识我。请先读 ai-employee 项目里的 AGENTS.md，再照 ai-employee/.agents/skills/get-to-know-me/SKILL.md 来做：先准备好 Google Drive 的文件夹，然后一次问我一题。`
   - English: `Get to know me. First read AGENTS.md in the ai-employee project, then follow ai-employee/.agents/skills/get-to-know-me/SKILL.md: set up the Google Drive folders first, then ask me one question at a time.`
-- 以后每天开两个对话：manager 选 GPT-6.2 Sol（要动脑的），executive 选 GPT-6.1 Terra（照做的）。每开一个新对话，先看一眼模型对不对。
+- 「我的资料」存好以后，请两个 AI 员工上班：开新对话，模型 GPT-6.2 Sol，贴 Manager 那段，改名 Manager；再开新对话，模型 GPT-6.1 Terra，贴 Executive 那段，改名 Executive（力度都选 High）。两段都放在方便复制的框里给他；他用英文，就给英文那两段：
+  - Manager（华语）：`你是我的 Manager，负责动脑的工作。请先读 ai-employee 项目里的 AGENTS.md。再读我 Google Drive 里 AI-Employee 的「我的资料」。你的工作：想策略、做广告计划、写文案，还有找出广告为什么没有带来真的买家。回我一句「准备好了」，然后等我交代工作。`
+  - Executive（华语）：`你是我的 Executive，负责照做的工作。请先读 ai-employee 项目里的 AGENTS.md。再读我 Google Drive 里 AI-Employee 的「我的资料」。你的工作：post、翻译、改错字、把 listing 整理成同一个格式、从 AI-Employee 拿出存好的东西，还有看广告成绩。直接做，缺资料才问。回我一句「准备好了」，然后等我交代工作。`
+  - Manager (English): `You are my Manager, my AI employee for thinking work. First read AGENTS.md in the ai-employee project. Then read My Profile in the AI-Employee folder of my Google Drive. Your jobs: strategy, ad plans, captions, and working out why ads don't bring real buyers. Reply in one short line that you're ready, then wait for my work.`
+  - Executive (English): `You are my Executive, my AI employee for work that's already decided. First read AGENTS.md in the ai-employee project. Then read My Profile in the AI-Employee folder of my Google Drive. Your jobs: posting, translating, fixing typos, putting listings into one format, getting saved work out of AI-Employee, and checking ad results. Do the work directly; ask only if something is missing. Reply in one short line that you're ready, then wait for my work.`

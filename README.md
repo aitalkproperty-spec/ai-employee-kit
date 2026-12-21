@@ -23,23 +23,47 @@ English: [README.en.md](README.en.md)
 
 1. 在 GitHub 开一个新的项目，名字就叫 `ai-employee`（后面固定的那段话会用到这个名字），一定选 **Private**，打开 Add README。
 2. ChatGPT 设定 → Codex Cloud → Create environment → Connect GitHub → 在 GitHub 选 **Only select repositories**，只选这个项目 → 回到 ChatGPT 勾这个项目 → Get started。
-3. 它会开一个设定对话。等它检查完，把下面这段话贴进去，按发送：
+3. 它会开一个设定对话。先把这个设定对话的模型改成 GPT-6.2 Sol，力度 High（它一开始用的是最耗体力的 Astra）。等它检查完，把下面这段话贴进去，按发送：
 
 ```
 请打开 https://github.com/aitalkproperty-spec/ai-employee-kit ，读里面的 SETUP.md，照着帮我把 AI 员工装备包装进这个工作环境。每一步做之前，先用简单的中文告诉我你要做什么。
 ```
 
+   如果它说下载出错，先回它一句「请再试一次下载」；还是不行，才截图发到课程网站的问答区。
+
 4. 装好后，按「Save and publish」。
-5. 在这个工作环境开一个新的对话，模型选 GPT-6.2 Sol，把下面这段「来认识我」贴进去，按发送（只打「来认识我」四个字，它常常当成普通聊天）：
+5. 在这个工作环境开一个新的对话，模型选 GPT-6.2 Sol，旁边的力度选 High，把下面这段「来认识我」贴进去，按发送（只打「来认识我」四个字，它常常当成普通聊天）：
 
 ```
 来认识我。请先读 ai-employee 项目里的 AGENTS.md，再照 ai-employee/.agents/skills/get-to-know-me/SKILL.md 来做：先准备好 Google Drive 的文件夹，然后一次问我一题。
 ```
 
+## 请两个 AI 员工上班：Manager 和 Executive
+
+「我的资料」存好以后，开两个对话，以后一直用这两个。
+
+1. 开新对话 → 选你的工作环境 → 模型 GPT-6.2 Sol，力度 High → 贴下面这段 → 它回「准备好了」。在左边这个对话旁边按「⋯」→ Rename，改名 **Manager**。
+
+```
+你是我的 Manager，负责动脑的工作。请先读 ai-employee 项目里的 AGENTS.md。再读我 Google Drive 里 AI-Employee 的「我的资料」。你的工作：想策略、做广告计划、写文案，还有找出广告为什么没有带来真的买家。回我一句「准备好了」，然后等我交代工作。
+```
+
+2. 再开一个新对话 → 选你的工作环境 → 模型 GPT-6.1 Terra，力度 High → 贴下面这段 → 一样按「⋯」→ Rename，改名 **Executive**。
+
+```
+你是我的 Executive，负责照做的工作。请先读 ai-employee 项目里的 AGENTS.md。再读我 Google Drive 里 AI-Employee 的「我的资料」。你的工作：post、翻译、改错字、把 listing 整理成同一个格式、从 AI-Employee 拿出存好的东西，还有看广告成绩。直接做，缺资料才问。回我一句「准备好了」，然后等我交代工作。
+```
+
 ## 每天怎么用
 
-- 手机的 ChatGPT app → Codex → Cloud → 选你的工作环境。
-- 两个对话：manager 选 GPT-6.2 Sol（要动脑的），executive 选 GPT-6.1 Terra（照做的）。每开一个新对话，先看一眼模型。
+- 手机：ChatGPT app → Codex → 在对话列表打开 **Manager** 或 **Executive**。
+- 在左边找 **Manager** 或 **Executive**，直接交代工作：要动脑的找 Manager，已经想好、叫它照做的找 Executive。
+- 要另开新的 Manager 或 Executive 对话（例如旧的太长了），先看一眼模型和力度，再贴回上面那一段。只是临时问一件事的新对话，也先贴这一句，再交代工作（不贴的话，它常常不照装备包的规矩做）：
+
+  ```
+  请先读 ai-employee 项目里的 AGENTS.md。
+  ```
+
 - 定稿了说「给我看，再存进 Google Drive 的 AI-Employee 文件夹」（只说「存起来」，它可能存到别的地方）；要用的时候说「拿出……」。东西都在 Google Drive 的 AI-Employee 里，手机直接看。
 - 你用华语或英文跟它讲都可以，它用你的语言回答。
 
@@ -78,3 +102,5 @@ English: [README.en.md](README.en.md)
 | HyperFrames | 用网页的写法做海报和影片 | https://github.com/heygen-com/hyperframes | Apache 2.0 |
 | ponytail | 叫 AI 少写程序码 | https://github.com/DietrichGebert/ponytail | MIT |
 | grill-me | 一题一题问，直到真的了解你 | https://github.com/mattpocock/skills | MIT |
+
+我们自己写的三个 skill 也在这里（MIT）：get-to-know-me（来认识我）、write-post（写贴文）、save-and-fetch（存起来、拿出来）。
