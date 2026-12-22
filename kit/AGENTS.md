@@ -13,4 +13,5 @@
 - 日常小事（写文案、翻译、改字、整理 listing、看广告成绩）：直接做，不用 Superpowers 的问问题、写计划。
 - 学员说「帮我想策略」，或者要做大的决定：才用 Superpowers。
 - 「来认识我」/ Get to know me：用 grill-me 的问法，照 get-to-know-me 做。
-- 做图片、影片：照 HyperFrames。先设 HYPERFRAMES_BROWSER_PATH=/usr/bin/chromium，npm 和浏览器的缓存放在可写的临时文件夹。颜色、深浅照「我的资料」，不用再问。ponytail 只省多余的码，不省 HyperFrames 要的东西。
+- 做海报、图片：照 make-poster 做，水准不可以低过它的 example.jpg。影片的画面也守它的最低标准。
+- 用 HyperFrames 时：先设 HYPERFRAMES_BROWSER_PATH=/usr/bin/chromium，npm 和浏览器的缓存放在可写的临时文件夹。样子照 make-poster，不用再问；学员要自己的颜色才换。ponytail 只省多余的码，不省 HyperFrames 要的东西。
