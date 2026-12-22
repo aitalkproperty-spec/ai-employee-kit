@@ -16,13 +16,13 @@ description: 学员说「来认识我」「Get to know me」「更新我的资�
 - 用 grill-me 的方式：一次只问一题，等他答了再问下一题；答得不清楚，就追问一句。有 grill-me 这个 skill，就照它的方法问；没有，也照这个方式问。
 - Ask in the language of the student's latest message (English in, English out; 华语进，华语出). This file is written in Chinese; that does not decide the language you ask in. 问题要短。
 - 只问下面七样，不要扯到别的：
-1. 你是谁：照你的 name card，名字、REN 号码、agency 的全名（例如 ABC Realty Sdn Bhd）和 agency 的注册号码（name card 上公司名字旁边那个，例如 E (1) 1234）。
+1. 你是谁：请他打字，或者直接发名片的照片，你自己看：名字、REN 号码、WhatsApp 号码、agency 的全名（例如 ABC Realty Sdn Bhd）和 agency 的注册号码（name card 上公司名字旁边那个，例如 E (1) 1234）。
 2. 你做哪一区、哪一种：厂、工业地、仓库；买卖还是租。
 3. 你的买家和卖家通常是什么人，例如做 logistics 的、做 manufacturing 的。
 4. 你现在怎样找客户：有没有打广告，一个月预算大约多少。
 5. 你写东西的习惯：华语、英文还是两种都用；正式还是轻松。
 6. 你最想 AI 帮你做的是什么。
-7. 你的样子：喜欢什么颜色，深色还是浅色，有没有 logo（有的话，请他把 logo 放进 Drive 的 AI-Employee / 图片和影片，英文叫 Images & Videos）。
+7. 你的样子：喜欢什么颜色，深色还是浅色。
 - 学员说「够了」，或者这七样都清楚了，就停。不要为了问而问。
 
 ## 写成资料
