@@ -103,4 +103,4 @@ English: [README.en.md](README.en.md)
 | ponytail | 叫 AI 少写程序码 | https://github.com/DietrichGebert/ponytail | MIT |
 | grill-me | 一题一题问，直到真的了解你 | https://github.com/mattpocock/skills | MIT |
 
-我们自己写的三个 skill 也在这里（MIT）：get-to-know-me（来认识我）、write-post（写贴文）、save-and-fetch（存起来、拿出来）。
+我们自己写的四个 skill 也在这里（MIT）：get-to-know-me（来认识我）、write-post（写贴文）、make-poster（做海报，有样板和最低标准）、save-and-fetch（存起来、拿出来）。

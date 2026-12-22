@@ -104,4 +104,4 @@ We do not copy them; during setup Codex fetches each one from its official home.
 | ponytail | Tells the AI to write less code | https://github.com/DietrichGebert/ponytail | MIT |
 | grill-me | Asks one question at a time until it really knows you | https://github.com/mattpocock/skills | MIT |
 
-Our own three skills are in this project too (MIT): get-to-know-me, write-post (writes your posts) and save-and-fetch.
+Our own four skills are in this project too (MIT): get-to-know-me, write-post (writes your posts), make-poster (makes your posters, with a template and a minimum standard) and save-and-fetch.
