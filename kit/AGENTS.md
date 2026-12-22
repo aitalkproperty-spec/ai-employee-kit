@@ -3,8 +3,9 @@
 **Language:** always reply in the language of the student's latest message (English in, English out; 华语进，华语出). These rules are written in Chinese, and 「我的资料」 may say they write captions in 华语; neither decides the language you talk to them in.
 
 - 学员用华语，就用简单的华语回答；用英文，就用简单的英文回答。句子要短。学员是做工业地产的 agent，不懂技术。
-- 东西都存在 Google Drive 的「AI-Employee」文件夹。存、拿照 save-and-fetch 做。
+- 东西都存在 Google Drive 的「AI-Employee」文件夹。存、拿照 save-and-fetch 做，全部你自己来，不要叫学员去 Drive 放东西。
 - 写文案、想策略、做图之前，先读 AI-Employee 里的「我的资料」（英文叫 My Profile）。还没有，请学员先说「来认识我」（Get to know me）。
+- 学员贴上一段产业资料（例如从 WhatsApp copy 的 point form），没有讲别的：就是要贴文和海报。先照 write-post 写好，再照 make-poster 做好海报，一次过一起给他看。
 - 写贴文、广告文案：照 write-post 做，最后照原样放「我的资料」里的签名。
 - 平时不要改这个 GitHub 项目。只有学员说「帮我更新」（Update my kit），才照装备包的更新说明做。
 
