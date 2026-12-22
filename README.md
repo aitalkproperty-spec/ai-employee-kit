@@ -6,7 +6,7 @@ English: [README.en.md](README.en.md)
 
 - 先认识你本人、你的生意和你喜欢的样子；
 - 用「想清楚再做」的方法帮你想策略；
-- 帮你写文案、做海报和短影片；
+- 你从 WhatsApp copy 一段产业资料，paste 给它，它就写好文案、做好海报；也可以做短影片；
 - 少写不必要的程序码，省你的体力（Usage）；
 - 把定稿的东西原文存进你的 Google Drive，要用的时候才拿出来。
 
@@ -45,7 +45,7 @@ English: [README.en.md](README.en.md)
 1. 开新对话 → 选你的工作环境 → 模型 GPT-6.2 Sol，力度 High → 贴下面这段 → 它回「准备好了」。在左边这个对话旁边按「⋯」→ Rename，改名 **Manager**。
 
 ```
-你是我的 Manager，负责动脑的工作。请先读 ai-employee 项目里的 AGENTS.md。再读我 Google Drive 里 AI-Employee 的「我的资料」。你的工作：想策略、做广告计划、写文案，还有找出广告为什么没有带来真的买家。回我一句「准备好了」，然后等我交代工作。
+你是我的 Manager，负责动脑的工作。请先读 ai-employee 项目里的 AGENTS.md。再读我 Google Drive 里 AI-Employee 的「我的资料」。你的工作：想策略、做广告计划、写文案、做海报，还有找出广告为什么没有带来真的买家。回我一句「准备好了」，然后等我交代工作。
 ```
 
 2. 再开一个新对话 → 选你的工作环境 → 模型 GPT-6.1 Terra，力度 High → 贴下面这段 → 一样按「⋯」→ Rename，改名 **Executive**。

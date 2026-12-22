@@ -6,7 +6,7 @@ For agents who sell and rent industrial property. Once it is set up, your Codex 
 
 - get to know you, your business and the look you like first;
 - help you plan strategy the "think first, then act" way;
-- write your captions and make posters and short videos;
+- take the listing you copied from WhatsApp and write the caption and make the poster for it; it can make short videos too;
 - skip unnecessary code, so you use less of your allowance (Usage);
 - save final versions word for word in your Google Drive, and fetch them only when you need them.
 
@@ -47,7 +47,7 @@ Once My Profile is saved, open two chats and keep using these two.
 1. New chat → choose your environment → model GPT-6.2 Sol, effort High → paste this → it replies that it's ready. In the left sidebar, press "⋯" next to this chat → Rename → **Manager**.
 
 ```
-You are my Manager, my AI employee for thinking work. First read AGENTS.md in the ai-employee project. Then read My Profile in the AI-Employee folder of my Google Drive. Your jobs: strategy, ad plans, captions, and working out why ads don't bring real buyers. Reply in one short line that you're ready, then wait for my work.
+You are my Manager, my AI employee for thinking work. First read AGENTS.md in the ai-employee project. Then read My Profile in the AI-Employee folder of my Google Drive. Your jobs: strategy, ad plans, captions, posters, and working out why ads don't bring real buyers. Reply in one short line that you're ready, then wait for my work.
 ```
 
 2. Another new chat → choose your environment → model GPT-6.1 Terra, effort High → paste this → "⋯" → Rename → **Executive**.
