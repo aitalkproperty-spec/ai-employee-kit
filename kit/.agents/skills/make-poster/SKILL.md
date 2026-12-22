@@ -5,7 +5,7 @@ description: 学员要做海报、广告图、Facebook 图片，或者要改一�
 
 # 做海报
 
-先打开这个文件夹里的 `example.jpg` 看一眼。**这是最低的水准**：可以做得不一样，不可以比它差。学员没有讲要什么样子，就用 `template.html`，照着填，**颜色也照它的黑色和金色**：「我的资料」里喜欢的颜色，学员这一次讲「用我的颜色」才用。
+先把这份读完，再开始画图。打开这个文件夹里的 `example.jpg` 看一眼。**这是最低的水准**：可以做得不一样，不可以比它差。学员没有讲要什么样子，就用 `template.html`，照着填，**颜色也照它的黑色和金色**：「我的资料」里喜欢的颜色，学员这一次讲「用我的颜色」才用。
 
 用学员的语言跟他讲话（Reply in the language of the student's latest message）；海报上的字，跟贴文的语言。
 
@@ -22,7 +22,14 @@ description: 学员要做海报、广告图、Facebook 图片，或者要改一�
 
 1. 开一个临时文件夹，把 `template.html` 复制成 `index.html`，背景图放 `assets/background.png`，人像放 `assets/agent.jpg`（先裁到头和肩膀）。
 2. 填好每一个 `{{ }}`。写着 OPTIONAL 的，不用就整块删掉。有价钱或面积用 A，没有用 B，只留一个。
-3. 用 HyperFrames 出一张 PNG，1080 x 1350：`npx hyperframes snapshot . --at 0 --no-end -o out`。
+3. 用 HyperFrames 出一张 PNG，1080 x 1350。在那个临时文件夹里跑这几行（Cloud 里自己家目录的缓存不能写，`npm_config_cache` 又会被拿掉，所以照抄）：
+
+```
+mkdir -p assets/fonts /tmp/hf
+curl -fsSL 'https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf' -o assets/fonts/Montserrat.ttf
+HYPERFRAMES_BROWSER_PATH=/usr/bin/chromium XDG_CACHE_HOME=/tmp/hf npx --yes --cache /tmp/hf/npm hyperframes snapshot . --at 0 --no-end -o out
+```
+
 4. 照下面的标准检查，有一样不对就改好再出，**然后才给学员看**。
 
 ## 最低标准
@@ -48,7 +55,7 @@ description: 学员要做海报、广告图、Facebook 图片，或者要改一�
 - 大字促销：深蓝色的上半部，黄色和白色的粗字，价钱放在一条红色上面。
 - 白色卡片：照片在上面，下面一张白色卡片放资料。
 
-华语海报：同一个版面，标题最多六个字一行。字体用 Noto Sans SC，要把字体档放进 `assets/fonts/`，用 `@font-face`；出图以后，看清楚每个字都有出来。
+华语海报：同一个版面，标题最多六个字一行。字体用 Noto Sans SC：`curl -fsSL 'https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf' -o assets/fonts/NotoSansSC.ttf`，照样板里 Montserrat 那样加一段 `@font-face`，放在 font-family 的第二个；出图以后，看清楚每个字都有出来。
 
 ## 给学员看
 
