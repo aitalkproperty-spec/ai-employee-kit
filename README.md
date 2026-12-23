@@ -32,7 +32,40 @@ English: [README.en.md](README.en.md)
    如果它说下载出错，先回它一句「请再试一次下载」；还是不行，才截图发到课程网站的问答区。
 
 4. 装好后，按「Save and publish」。
-5. 在这个工作环境开一个新的对话，模型选 GPT-6.2 Sol，旁边的力度选 High，把下面这段「来认识我」贴进去，按发送（只打「来认识我」四个字，它常常当成普通聊天）：
+5. 让它可以上网查地点（写贴文之前，它会先看那一区适合什么客户）：ChatGPT 设定 → Codex Cloud → ai-employee 旁边的三点 → Edit → 往下拉，Additional allowed domains 旁边的笔 → 把下面整个名单贴进去 → Save → 出来再按一次 Save。这些都是公开的网站；不在名单上的，它打不开。
+
+```text
+html.duckduckgo.com
+nominatim.openstreetmap.org
+overpass-api.de
+en.wikipedia.org
+www.mida.gov.my
+www.pka.gov.my
+www.llm.gov.my
+www.mbsa.gov.my
+www.jpj.gov.my
+www.mot.gov.my
+open.dosm.gov.my
+www.doe.gov.my
+www.westportsholdings.com
+www.northport.com.my
+www.plus.com.my
+research.jllapsites.com
+www.knightfrank.com.my
+www.cbre-wtw.com.my
+www.savills.com.my
+www.rahim-co.com
+realestateasia.com
+www.thestar.com.my
+www.bernama.com
+www.malaymail.com
+www.freemalaysiatoday.com
+paultan.org
+www.edgeprop.my
+www.starproperty.my
+```
+
+6. 在这个工作环境开一个新的对话，模型选 GPT-6.2 Sol，旁边的力度选 High，把下面这段「来认识我」贴进去，按发送（只打「来认识我」四个字，它常常当成普通聊天）：
 
 ```
 来认识我。请先读 ai-employee 项目里的 AGENTS.md，再照 ai-employee/.agents/skills/get-to-know-me/SKILL.md 来做：先准备好 Google Drive 的文件夹，然后一次问我一题。

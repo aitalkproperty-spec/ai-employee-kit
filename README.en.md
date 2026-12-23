@@ -34,7 +34,40 @@ Please open https://github.com/aitalkproperty-spec/ai-employee-kit, read SETUP.m
    If it says a download failed, reply "Please try the download again." once. If it still fails, post a screenshot in the course website's Q&A section.
 
 4. When it is done, press "Save and publish".
-5. Start a new chat in this environment, choose the model GPT-6.2 Sol and set its effort to High, paste this "Get to know me" paragraph and send it (if you only type "Get to know me", it often treats it as small talk):
+5. Let it look up places (before it writes a post, it checks which clients suit the area): ChatGPT settings → Codex Cloud → the three dots next to ai-employee → Edit → scroll down to Additional allowed domains and press the pencil → paste the whole list below → Save → press Save once more on the page. These are all public websites; it can't open anything that isn't on the list.
+
+```text
+html.duckduckgo.com
+nominatim.openstreetmap.org
+overpass-api.de
+en.wikipedia.org
+www.mida.gov.my
+www.pka.gov.my
+www.llm.gov.my
+www.mbsa.gov.my
+www.jpj.gov.my
+www.mot.gov.my
+open.dosm.gov.my
+www.doe.gov.my
+www.westportsholdings.com
+www.northport.com.my
+www.plus.com.my
+research.jllapsites.com
+www.knightfrank.com.my
+www.cbre-wtw.com.my
+www.savills.com.my
+www.rahim-co.com
+realestateasia.com
+www.thestar.com.my
+www.bernama.com
+www.malaymail.com
+www.freemalaysiatoday.com
+paultan.org
+www.edgeprop.my
+www.starproperty.my
+```
+
+6. Start a new chat in this environment, choose the model GPT-6.2 Sol and set its effort to High, paste this "Get to know me" paragraph and send it (if you only type "Get to know me", it often treats it as small talk):
 
 ```
 Get to know me. First read AGENTS.md in the ai-employee project, then follow ai-employee/.agents/skills/get-to-know-me/SKILL.md: set up the Google Drive folders first, then ask me one question at a time.
