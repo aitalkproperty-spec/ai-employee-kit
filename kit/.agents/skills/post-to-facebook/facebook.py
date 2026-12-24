@@ -40,7 +40,8 @@ WAIT = 4  # seconds between two looks at a picture Instagram is still fetching
 CAMPAIGN = "WhatsApp (AI Employee)"
 LOOK = 15  # seconds a student needs at least to look at what was shown and to say GO
 GO = re.compile(r"\b(go|yes|ok|okay)\b|可以|好|确定|同意", re.I)
-NOT_GO = re.compile(r"不|别|等|\b(no|not|wait|stop)\b|n't", re.I)
+NOT_GO = re.compile(r"不|别|等|先|没|未|\b(no|not|wait|stop|later|hold|never|cannot)\b|n't", re.I)
+DAY, HOUR = 24 * 3600, 3600  # how long a preview counts, and how long the GO for a new ad also switches it on
 STOP_HERE = ("STOP HERE. The student has not seen this yet. Put it in your answer, ask for GO, and end your answer. What they said before "
              "(post it, delete it, a choice like 1, do the work directly) is not a GO. After their GO, run the same line again with: "
              '--live --student-said "their words, exactly"')
@@ -148,24 +149,34 @@ def note_of(a, *more) -> pathlib.Path:
     return pathlib.Path(tempfile.gettempdir(), "shown-to-the-student-" + hashlib.sha256(whole).hexdigest()[:24])
 
 
+def seconds_since(note: pathlib.Path) -> float:
+    """Seconds since the note was written; a very long time when there is none."""
+    return time.time() - float(note.read_text(encoding="utf-8")) if note.is_file() else float("inf")
+
+
 def shown(a, *more) -> None:
     note_of(a, *more).write_text(str(time.time()), encoding="utf-8")
     say(STOP_HERE)
 
 
-def agreed(a, *more) -> None:
+def agreed(a, *more) -> pathlib.Path:
+    """The note of what was shown. It is thrown away when everything is done, so one GO works once."""
     note = note_of(a, *more)
-    if not note.is_file():
+    if seconds_since(note) > DAY:
         raise Stop("The student has not seen this, or something changed since. Nothing was done. Run the same line without --live, "
                    "show them the result, ask for GO and end your answer.")
-    ago = time.time() - float(note.read_text(encoding="utf-8"))
-    if ago < LOOK:
-        raise Stop(f"This was made only {ago:.0f} seconds ago, so the student cannot have looked at it. Nothing was done. "
+    if seconds_since(note) < LOOK:
+        raise Stop(f"This was made only {seconds_since(note):.0f} seconds ago, so the student cannot have looked at it. Nothing was done. "
                    "Show it to them now, ask for GO and end your answer.")
+    return note
+
+
+def built_note(number: str) -> pathlib.Path:
+    return pathlib.Path(tempfile.gettempdir(), f"built-after-a-go-{number}")
 
 
 def need_go(a) -> None:
-    said = (a.student_said or "").strip()
+    said = unicodedata.normalize("NFKC", a.student_said or "").replace("\u2019", "'").strip()
     if not said:
         raise Stop('Nothing was done. --live needs --student-said "the GO of the student, word for word", from the message they sent after they saw it.')
     if not GO.search(said) or NOT_GO.search(said):
@@ -313,7 +324,7 @@ def post(a) -> int:
         say(f"Picture: {a.image} ({width} x {height})\nCaption:\n{text}\n\nNOTHING WAS POSTED.")
         shown(a, page["id"], text)
         return 0
-    agreed(a, page["id"], text)
+    note = agreed(a, page["id"], text)
 
     with tempfile.TemporaryDirectory() as folder:
         if on_fb:
@@ -329,6 +340,7 @@ def post(a) -> int:
         except Stop as e:
             say(f"Instagram: NOT posted. {e}\nFacebook is done. Run the same command again: it will only do Instagram.")
             return 1
+    note.unlink(missing_ok=True)
     return 0
 
 
@@ -340,8 +352,7 @@ def delete(a) -> int:
     if not any(row for _, row, _ in found):
         raise Stop("There is no post found with these words in the last 25. Nothing was deleted.")
     these = [row["id"] for _, row, _ in found if row]
-    if a.live:
-        agreed(a, these)
+    note = agreed(a, these) if a.live else None
     bad = 0
     for name, row, link in found:
         if not row:
@@ -358,6 +369,8 @@ def delete(a) -> int:
     if not a.live:
         say("NOTHING WAS DELETED. It cannot be brought back, so tell the student that and show both links.")
         shown(a, these)
+    elif not bad:
+        note.unlink(missing_ok=True)
     return bad
 
 
@@ -473,7 +486,7 @@ def ad(a) -> int:
         say("NOTHING WAS BUILT.")
         shown(a, page["id"], account["id"], text)
         return 0
-    agreed(a, page["id"], account["id"], text)
+    note = agreed(a, page["id"], account["id"], text)
 
     act, mine = account["id"], key()
     if not campaign:
@@ -507,6 +520,8 @@ def ad(a) -> int:
         say("Facebook's own preview of it: " + get(made, mine, fields="preview_shareable_link")["preview_shareable_link"])
     except (Stop, KeyError):
         pass  # the ad is built all the same; the preview picture was shown before
+    note.unlink(missing_ok=True)
+    built_note(made).write_text(str(time.time()), encoding="utf-8")
     return 0
 
 
@@ -552,8 +567,11 @@ def on(a) -> int:
     if int(Decimal(a.total_daily_rm) * 100) != total:
         raise Stop(f"The student agreed to RM {a.total_daily_rm}, but it is {rm(total)} a day. Nothing was switched on. Tell the student and ask again.")
     if not a.live:
-        say("NOTHING WAS SWITCHED ON.\n" + STOP_HERE)
+        say("NOTHING WAS SWITCHED ON.")
+        shown(a, sorted(ids), total, sorted(x["id"] for x in awake))
         return 0
+    if any(seconds_since(built_note(number)) > HOUR for number in ids):  # the GO for ads built just now counts for switching them on too
+        agreed(a, sorted(ids), total, sorted(x["id"] for x in awake)).unlink(missing_ok=True)
     for row in (camp, *sets.values(), *ours):  # the ads last: if something fails, they are still off
         send(row["id"], key(), {"status": "ACTIVE"})
     for x in ours:
