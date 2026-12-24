@@ -40,7 +40,7 @@ WAIT = 4  # seconds between two looks at a picture Instagram is still fetching
 CAMPAIGN = "WhatsApp (AI Employee)"
 LOOK = 15  # seconds a student needs at least to look at what was shown and to say GO
 GO = re.compile(r"\b(go|yes|ok|okay)\b|可以|好|确定|同意", re.I)
-NOT_GO = re.compile(r"不|别|等|先|没|未|\b(no|not|wait|stop|later|hold|never|cannot)\b|n't", re.I)
+NOT_GO = re.compile(r"不|别|別|等|先|没|沒|未|取消|\b(no|not|wait|stop|later|hold|never|cancel|cannot|dont|cant|wont)\b|n't", re.I)
 DAY, HOUR = 24 * 3600, 3600  # how long a preview counts, and how long the GO for a new ad also switches it on
 STOP_HERE = ("STOP HERE. The student has not seen this yet. Put it in your answer, ask for GO, and end your answer. What they said before "
              "(post it, delete it, a choice like 1, do the work directly) is not a GO. After their GO, run the same line again with: "
@@ -570,10 +570,13 @@ def on(a) -> int:
         say("NOTHING WAS SWITCHED ON.")
         shown(a, sorted(ids), total, sorted(x["id"] for x in awake))
         return 0
-    if any(seconds_since(built_note(number)) > HOUR for number in ids):  # the GO for ads built just now counts for switching them on too
-        agreed(a, sorted(ids), total, sorted(x["id"] for x in awake)).unlink(missing_ok=True)
+    fresh = [built_note(number) for number in ids]  # the GO for ads built just now counts for switching them on too, once
+    if others or any(seconds_since(note) > HOUR for note in fresh):
+        fresh.append(agreed(a, sorted(ids), total, sorted(x["id"] for x in awake)))
     for row in (camp, *sets.values(), *ours):  # the ads last: if something fails, they are still off
         send(row["id"], key(), {"status": "ACTIVE"})
+    for note in fresh:
+        note.unlink(missing_ok=True)
     for x in ours:
         now = get(x["id"], key(), fields=AD_FIELDS)["effective_status"]
         say(f"SWITCHED ON: {x['name']}. Facebook says: {STATUS.get(now, now)}.")
@@ -585,6 +588,7 @@ def off(a) -> int:
     if not a.live:
         say(f"Would switch off: {name}. NOTHING WAS CHANGED. Add --live to do it.")
         return 0
+    built_note(a.ad).unlink(missing_ok=True)
     send(a.ad, key(), {"status": "PAUSED"})
     say(f"SWITCHED OFF: {name}. The other ads were not touched.")
     return 0
