@@ -36,6 +36,7 @@ from decimal import Decimal
 GRAPH = "https://graph.facebook.com/v27.0"  # ad calls are refused without a version
 WAIT = 4  # seconds between two looks at a picture Instagram is still fetching
 CAMPAIGN = "WhatsApp (AI Employee)"
+HYPERFRAMES = "hyperframes@0.10.65"  # draws the preview; tried in Codex Cloud before it is changed
 LANGUAGES = {"all": None, "english": [6, 24], "chinese": [20, 21, 22]}  # Facebook's own numbers
 CHAT = "onsite_conversion.messaging_conversation_started_7d"
 TYPES = {"OUTCOME_ENGAGEMENT": "Engagement", "OUTCOME_LEADS": "Leads", "OUTCOME_TRAFFIC": "Traffic",
@@ -213,11 +214,13 @@ def snapshot(folder: str) -> pathlib.Path:
     """A picture of folder/index.html, made with HyperFrames like the posters.
 
     In Codex Cloud chromium by itself hangs when it is asked for a picture (tried 2026-12-23).
-    The caches go to a folder that can be written, see make-poster.
+    The caches go to a folder that can be written, see make-poster. It is somebody else's program:
+    always the same version, and it never gets the key or any other secret.
     """
     room = "/tmp/hf"
-    env = {"HYPERFRAMES_BROWSER_PATH": "/usr/bin/chromium", **os.environ, "XDG_CACHE_HOME": room}
-    subprocess.run([shutil.which("npx") or "npx", "--yes", "--cache", f"{room}/npm", "hyperframes", "snapshot", ".", "--at", "0", "--no-end", "-o", "out"],
+    open_ones = {k: v for k, v in os.environ.items() if not re.search("TOKEN|SECRET|PASSWORD|KEY", k.upper())}
+    env = {"HYPERFRAMES_BROWSER_PATH": "/usr/bin/chromium", **open_ones, "XDG_CACHE_HOME": room}
+    subprocess.run([shutil.which("npx") or "npx", "--yes", "--cache", f"{room}/npm", HYPERFRAMES, "snapshot", ".", "--at", "0", "--no-end", "-o", "out"],
                    cwd=folder, env=env, capture_output=True, timeout=240, check=True)
     return next(pathlib.Path(folder, "out").rglob("*.png"))
 
@@ -487,7 +490,11 @@ def on(a) -> int:
     account = my_account(a.account)
     awake = [x for x in get_all(f"{account['id']}/ads", key(), fields=AD_FIELDS) if x["campaign"]["id"] == camp["id"]
              and (x["id"] in ids or (x["status"] == "ACTIVE" and (x["adset"]["status"] == "ACTIVE" or x["adset"]["id"] in sets)))]
-    budgets = {x["adset"]["id"]: int(x["adset"].get("daily_budget", 0)) for x in awake}
+    budgets = {x["adset"]["id"]: int(x["adset"].get("daily_budget") or 0) for x in awake}
+    unknown = [x["adset"]["name"] for x in awake if not camp.get("daily_budget") and not budgets[x["adset"]["id"]]]
+    if unknown:
+        raise Stop(f"\"{unknown[0]}\" would run too, and it has no daily budget, so the money per day is not known. Nothing was switched on. "
+                   "The student looks at it in Ads Manager first: switch it off, or give it a daily budget.")
     total = int(camp.get("daily_budget", 0)) or sum(budgets.values())
     say("Switching on: " + ", ".join(x["name"] for x in ours))
     others = [x["name"] for x in awake if x["id"] not in ids]
