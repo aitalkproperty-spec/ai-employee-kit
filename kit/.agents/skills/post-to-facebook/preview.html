@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- What a post or an ad will look like. facebook.py fills in every {{...}} and turns the page into a picture.
+     Parts between IF and END stay only when they are needed. -->
+<style>
+  @font-face { font-family: "Chinese"; src: url("chinese.ttf"); }   /* fetched only when the computer has no Chinese letters */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { margin: 0; }
+  #preview { width: 1180px; height: 1130px; overflow: hidden; background: #e4e6eb; color: #050505; font-family: "Segoe UI", "Helvetica Neue", Arial, "Liberation Sans", "Chinese", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+  .all { display: flex; justify-content: center; gap: 40px; padding: 28px 0; }
+  .side { width: 520px; }
+  .where { font-size: 24px; font-weight: 700; color: #4b4f56; margin: 0 0 14px 4px; }
+  .card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+  .head { display: flex; align-items: center; gap: 12px; padding: 14px 16px 10px; }
+  .face { width: 46px; height: 46px; border-radius: 50%; background: #1877f2; color: #fff; display: grid; place-items: center; font-size: 22px; font-weight: 700; flex: none; }
+  .insta .face { background: linear-gradient(45deg, #f9a826, #dd2a7b 55%, #8134af); }
+  .name { font-weight: 700; font-size: 19px; line-height: 1.25; }
+  .small { color: #65676b; font-size: 15px; }
+  .words { padding: 2px 16px 12px; font-size: 18px; line-height: 1.36; }
+  .text { white-space: pre-line; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }
+  .insta .text { -webkit-line-clamp: 2; }
+  .more { color: #65676b; font-weight: 600; display: none; }
+  .poster { display: block; width: 520px; height: 650px; object-fit: contain; background: #111; }
+  .go { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: #f0f2f5; padding: 12px 16px; }
+  .go b { display: block; font-size: 18px; line-height: 1.3; }
+  .button { flex: none; background: #dfe1e6; border-radius: 8px; padding: 10px 18px; font-weight: 700; font-size: 17px; }
+  .insta .go { background: #25d366; color: #fff; font-weight: 700; font-size: 17px; }
+  .row { display: flex; justify-content: space-around; padding: 13px 0; color: #65676b; font-size: 17px; font-weight: 600; border-top: 1px solid #e4e6eb; }
+  .insta .row { justify-content: flex-start; gap: 20px; padding: 14px 16px 8px; border: 0; color: #111; }
+  svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="preview" data-composition-id="preview" data-start="0" data-duration="1" data-width="1180" data-height="1130" data-no-timeline>
+<div class="all">
+  <div class="side">
+    <div class="where">Facebook</div>
+    <div class="card">
+      <div class="head"><div class="face">{{LETTER}}</div><div><div class="name">{{PAGE}}</div><div class="small">{{UNDER}}</div></div></div>
+      <div class="words"><div class="text">{{WORDS}}</div><div class="more">See more</div></div>
+      <img class="poster" src="poster.jpg" alt="">
+      <!-- IF AD -->
+      <div class="go"><div><span class="small">WHATSAPP</span><b>{{HEADLINE}}</b></div><div class="button">WhatsApp</div></div>
+      <!-- END AD -->
+      <div class="row"><span>Like</span><span>Comment</span><span>Share</span></div>
+    </div>
+  </div>
+  <!-- IF INSTA -->
+  <div class="side insta">
+    <div class="where">Instagram</div>
+    <div class="card">
+      <div class="head"><div class="face">{{IGLETTER}}</div><div><div class="name">{{IGNAME}}</div><div class="small">{{IGUNDER}}</div></div></div>
+      <img class="poster" src="poster.jpg" alt="">
+      <!-- IF AD -->
+      <div class="go"><span>Send WhatsApp message</span><span>&rsaquo;</span></div>
+      <!-- END AD -->
+      <div class="row">
+        <svg width="30" height="30" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+        <svg width="30" height="30" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+        <svg width="30" height="30" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+      </div>
+      <div class="words"><div class="text"><b>{{IGNAME}}</b> {{WORDS}}</div><div class="more">more</div></div>
+    </div>
+  </div>
+  <!-- END INSTA -->
+</div>
+</div>
+<script>
+  // People see only the first lines; the rest is behind "See more".
+  document.querySelectorAll('.text').forEach(t => { if (t.scrollHeight > t.clientHeight + 2) t.nextElementSibling.style.display = 'block'; });
+</script>
+</body>
+</html>
