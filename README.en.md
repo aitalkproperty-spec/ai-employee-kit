@@ -120,7 +120,7 @@ Your profile (My Profile) and everything you save stay in your own Google Drive,
 
 ## Not included
 
-Connecting Codex to your Facebook Page and ad account comes in a later lesson.
+Connecting Codex to your Facebook is done once, with lesson 4 of the course. Without it, post-to-facebook, run-ads and read-ads have nothing to work with; everything else works as usual.
 
 ## Licence
 
@@ -137,4 +137,4 @@ We do not copy them; during setup Codex fetches each one from its official home.
 | ponytail | Tells the AI to write less code | https://github.com/DietrichGebert/ponytail | MIT |
 | grill-me | Asks one question at a time until it really knows you | https://github.com/mattpocock/skills | MIT |
 
-Our own four skills are in this project too (MIT): get-to-know-me, write-post (writes your posts), make-poster (makes your posters, with a template and a minimum standard) and save-and-fetch.
+Our own seven skills are in this project too (MIT): get-to-know-me, write-post (writes your posts), make-poster (makes your posters, with a template and a minimum standard), save-and-fetch, post-to-facebook (posts to Facebook and Instagram, compares, and can delete again), run-ads (ad plans and ads: you see a preview and say GO first) and read-ads (reads your ad results).

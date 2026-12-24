@@ -119,7 +119,7 @@ www.starproperty.my
 
 ## 不包括
 
-把 Codex 连上你的 Facebook 专页和广告户口，在之后的课程才教。
+把 Codex 连上你的 Facebook，要照课程第四课做一次。没有连，post-to-facebook、run-ads、read-ads 这三个用不到，其他的照常。
 
 ## 授权
 
@@ -136,4 +136,4 @@ www.starproperty.my
 | ponytail | 叫 AI 少写程序码 | https://github.com/DietrichGebert/ponytail | MIT |
 | grill-me | 一题一题问，直到真的了解你 | https://github.com/mattpocock/skills | MIT |
 
-我们自己写的四个 skill 也在这里（MIT）：get-to-know-me（来认识我）、write-post（写贴文）、make-poster（做海报，有样板和最低标准）、save-and-fetch（存起来、拿出来）。
+我们自己写的七个 skill 也在这里（MIT）：get-to-know-me（来认识我）、write-post（写贴文）、make-poster（做海报，有样板和最低标准）、save-and-fetch（存起来、拿出来）、post-to-facebook（post 上 Facebook 和 Instagram，核对，也可以删掉）、run-ads（广告计划和上广告，先给你看 preview，你说 GO 才上）、read-ads（看广告成绩）。

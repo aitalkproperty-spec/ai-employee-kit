@@ -15,7 +15,7 @@
 
 2. **放工作守则。** 把 `kit/AGENTS.md` 复制到项目最外层，叫 `AGENTS.md`。项目里已经有 AGENTS.md 的话，不要覆盖：把两份的分别讲给学员听，问他要怎样。
 
-3. **放我们的四个 skill。** 把 `kit/.agents/skills/` 里的 `save-and-fetch`、`get-to-know-me`、`write-post` 和 `make-poster` 四个文件夹，连同里面所有的文件，复制到项目的 `.agents/skills/` 里面（make-poster 有三个文件：SKILL.md、template.html、example.jpg）。
+3. **放我们的七个 skill。** 把 `kit/.agents/skills/` 里的 `save-and-fetch`、`get-to-know-me`、`write-post`、`make-poster`、`post-to-facebook`、`run-ads` 和 `read-ads` 七个文件夹，连同里面所有的文件，复制到项目的 `.agents/skills/` 里面（make-poster 有三个文件：SKILL.md、template.html、example.jpg；post-to-facebook 也有三个：SKILL.md、facebook.py、preview.html）。
 
 4. **装四样别人的工具。** 全部从它们官方的地方拿，放进项目的 `.agents/skills/`，每一个都连同它的 LICENSE 文件一起放，内容不要改。下载、安装时用到的缓存（例如 npm 的缓存），都放在可写的临时文件夹，例如设 `npm_config_cache=/tmp/npm-cache`；Cloud 环境里自己家目录下的缓存常常不能写。
 - Superpowers：https://github.com/obra/superpowers （只要它的 skills）
