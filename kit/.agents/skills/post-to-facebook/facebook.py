@@ -12,13 +12,15 @@ Used by three skills: post-to-facebook, run-ads, read-ads.
   ads      list the ads: type, budget, status, money spent, WhatsApp chats
 
 Whatever changes something only shows what it WOULD do, until --live is added.
-Add --live only after the student has seen it and said GO.
+post, delete, ad and on refuse --live without --student-said "their GO, word for word", and post,
+delete and ad refuse it for anything that was not shown to the student first, exactly like that.
 The key is never printed. Only "delete" can take a post away, and nothing here can delete an ad.
 """
 from __future__ import annotations
 
 import argparse
 import difflib
+import hashlib
 import html
 import json
 import os
@@ -36,6 +38,12 @@ from decimal import Decimal
 GRAPH = "https://graph.facebook.com/v27.0"  # ad calls are refused without a version
 WAIT = 4  # seconds between two looks at a picture Instagram is still fetching
 CAMPAIGN = "WhatsApp (AI Employee)"
+LOOK = 15  # seconds a student needs at least to look at what was shown and to say GO
+GO = re.compile(r"\b(go|yes|ok|okay)\b|可以|好|确定|同意", re.I)
+NOT_GO = re.compile(r"不|别|等|\b(no|not|wait|stop)\b|n't", re.I)
+STOP_HERE = ("STOP HERE. The student has not seen this yet. Put it in your answer, ask for GO, and end your answer. What they said before "
+             "(post it, delete it, a choice like 1, do the work directly) is not a GO. After their GO, run the same line again with: "
+             '--live --student-said "their words, exactly"')
 HYPERFRAMES = "hyperframes@0.10.65"  # draws the preview; tried in Codex Cloud before it is changed
 LANGUAGES = {"all": None, "english": [6, 24], "chinese": [20, 21, 22]}  # Facebook's own numbers
 CHAT = "onsite_conversion.messaging_conversation_started_7d"
@@ -130,6 +138,38 @@ def key() -> str:
         raise Stop("FACEBOOK_TOKEN is not here. The key from lesson 4 is missing in the Personal vault or in this environment.")
     _keys.add(value)
     return value
+
+
+def note_of(a, *more) -> pathlib.Path:
+    """Where it is noted that exactly this was shown: the same words, the same picture, the same settings."""
+    what = {k: str(v) for k, v in vars(a).items() if k not in ("live", "student_said", "caption_file", "image")}
+    picture = pathlib.Path(a.image).read_bytes() if getattr(a, "image", None) else b""
+    whole = json.dumps([what, *more], ensure_ascii=False, sort_keys=True).encode("utf-8") + picture
+    return pathlib.Path(tempfile.gettempdir(), "shown-to-the-student-" + hashlib.sha256(whole).hexdigest()[:24])
+
+
+def shown(a, *more) -> None:
+    note_of(a, *more).write_text(str(time.time()), encoding="utf-8")
+    say(STOP_HERE)
+
+
+def agreed(a, *more) -> None:
+    note = note_of(a, *more)
+    if not note.is_file():
+        raise Stop("The student has not seen this, or something changed since. Nothing was done. Run the same line without --live, "
+                   "show them the result, ask for GO and end your answer.")
+    ago = time.time() - float(note.read_text(encoding="utf-8"))
+    if ago < LOOK:
+        raise Stop(f"This was made only {ago:.0f} seconds ago, so the student cannot have looked at it. Nothing was done. "
+                   "Show it to them now, ask for GO and end your answer.")
+
+
+def need_go(a) -> None:
+    said = (a.student_said or "").strip()
+    if not said:
+        raise Stop('Nothing was done. --live needs --student-said "the GO of the student, word for word", from the message they sent after they saw it.')
+    if not GO.search(said) or NOT_GO.search(said):
+        raise Stop(f"\"{said}\" is not a GO. Nothing was done. Show the student what will happen, ask for GO, and end your answer.")
 
 
 def pick(rows: list[dict], wanted: str | None, what: str, option: str) -> dict:
@@ -270,8 +310,10 @@ def post(a) -> int:
         say("Instagram: no Instagram account is linked to this Page, so only Facebook.")
     if not a.live:
         preview(page, text, a.image)
-        say(f"Picture: {a.image} ({width} x {height})\nCaption:\n{text}\n\nNOTHING WAS POSTED. Show the student all of this. After GO, add --live.")
+        say(f"Picture: {a.image} ({width} x {height})\nCaption:\n{text}\n\nNOTHING WAS POSTED.")
+        shown(a, page["id"], text)
         return 0
+    agreed(a, page["id"], text)
 
     with tempfile.TemporaryDirectory() as folder:
         if on_fb:
@@ -297,6 +339,9 @@ def delete(a) -> int:
         found.append(("Instagram", same(ig_posts(page), "caption", text), "permalink"))
     if not any(row for _, row, _ in found):
         raise Stop("There is no post found with these words in the last 25. Nothing was deleted.")
+    these = [row["id"] for _, row, _ in found if row]
+    if a.live:
+        agreed(a, these)
     bad = 0
     for name, row, link in found:
         if not row:
@@ -311,7 +356,8 @@ def delete(a) -> int:
                 bad = 1
                 say(f"{name}: NOT deleted. {e}\n  The student does it on the phone: open {row[link]}, press the three dots, Delete.")
     if not a.live:
-        say("NOTHING WAS DELETED. It cannot be brought back. Ask the student once more; after GO, add --live.")
+        say("NOTHING WAS DELETED. It cannot be brought back, so tell the student that and show both links.")
+        shown(a, these)
     return bad
 
 
@@ -424,8 +470,10 @@ def ad(a) -> int:
     say(f"Ad: {a.name}\nHeadline: {a.headline}\nThe customer's first message: {a.ready_message}\nWelcome: {a.greeting}\nCaption:\n{text}\n")
     if not a.live:
         preview(page, text, a.image, a.headline, a.name)
-        say("NOTHING WAS BUILT. After the student agrees to the plan, add --live. It is built switched off and costs nothing.")
+        say("NOTHING WAS BUILT.")
+        shown(a, page["id"], account["id"], text)
         return 0
+    agreed(a, page["id"], account["id"], text)
 
     act, mine = account["id"], key()
     if not campaign:
@@ -504,7 +552,7 @@ def on(a) -> int:
     if int(Decimal(a.total_daily_rm) * 100) != total:
         raise Stop(f"The student agreed to RM {a.total_daily_rm}, but it is {rm(total)} a day. Nothing was switched on. Tell the student and ask again.")
     if not a.live:
-        say("NOTHING WAS SWITCHED ON. After the student says GO to this amount, add --live.")
+        say("NOTHING WAS SWITCHED ON.\n" + STOP_HERE)
         return 0
     for row in (camp, *sets.values(), *ours):  # the ads last: if something fails, they are still off
         send(row["id"], key(), {"status": "ACTIVE"})
@@ -573,6 +621,7 @@ def main(argv: list[str] | None = None) -> int:
             c.add_argument(option, required=True, **({"action": "append"} if option in many else {}))
         if live:
             c.add_argument("--live", action="store_true", help="really do it; only after the student's GO")
+            c.add_argument("--student-said", help="the student's GO, word for word, sent after they saw the result of the same line without --live")
         return c
 
     for name, live in (("post", True), ("compare", False)):
@@ -594,6 +643,8 @@ def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     try:
+        if a.do in ("post", "delete", "ad", "on") and a.live:  # switching off never waits
+            need_go(a)
         return {"post": post, "compare": compare, "delete": delete, "ad": ad, "on": on, "off": off, "ads": ads}[a.do](a)
     except Stop as e:
         say(str(e))

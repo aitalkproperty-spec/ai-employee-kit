@@ -9,7 +9,7 @@ Reply in the language of the student's latest message（英文进，英文出；
 
 全部用这个文件夹里的 `facebook.py`，不要自己另外写 curl。对话的位置在项目的上一层，所以路径是 `ai-employee/.agents/skills/post-to-facebook/facebook.py`，下面用 `FB` 代表它。
 
-**一条规矩：post 出去，全世界都看得到。一定先给学员看，他看了这一版、说 GO，才加 `--live`。**他一开始叫你 post，不算 GO。字或图改了，要再给他看，再等一次 GO。
+**一条规矩：post 出去，全世界都看得到。一定先给学员看，他看了这一版、说 GO，才加 `--live`。**他一开始叫你 post，不算 GO；「Do the work directly」「直接做」、选第几个版本（例如回 1），也不算。试做完就停：给他看，问他，结束这次的回答，等他下一句。字或图改了，要再给他看，再等一次 GO。
 
 ## 怎样做
 
@@ -22,7 +22,7 @@ python3 FB post --caption-file caption.txt --image poster.png
 ```
 
 4. **给学员看 preview**：把 `preview.png` 的**图**直接放在回答里（`![preview](完整路径)`），不要只给路径。下面写：post 去哪一个 Page、哪一个 Instagram，还有整篇贴文（preview 里只看得到前面几行，跟真的一样）。字或图改了，就再试做一次，给他看新的 preview。最后写：「看过没有问题，回我 GO，我就 post。」英文：Reply GO and I'll post it.
-5. **他说 GO**，同一行后面加 `--live`。
+5. **他说 GO**，同一行后面加 `--live --student-said "GO"`，引号里是他那一句的原话，一字不改。没有给他看过，或者那一句不是 GO，程序不会 post。不可以自己帮他填 GO。
 6. 把两条 link 给他，然后马上核对。
 
 同一篇贴文，程序不会 post 两次。所以中间断了，或者 Instagram 不成功，就照样再跑同一行，它只补还没有做到的。
@@ -50,7 +50,7 @@ python3 FB delete --caption-file caption.txt
 ```
 
 2. 告诉学员：要删的是哪一篇（第一句）、Facebook 和 Instagram 的 link，写明删了拿不回来。问他：「确定要删，回我 GO。」英文：Reply GO and I'll delete it. 他一开始叫你删，不算 GO。
-3. 他说 GO，才加 `--live`。只删这一篇，别的 post 不碰。
+3. 他说 GO，才加 `--live --student-said "GO"`（他的原话）。只删这一篇，别的 post 不碰。
 4. 告诉他两边删了没有。Instagram 不给删（NOT deleted），就照程序写的步骤，请他自己在手机删，不要说已经删了。
 
 ## 记得
