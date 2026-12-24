@@ -9,7 +9,7 @@ Reply in the language of the student's latest message（英文进，英文出；
 
 用 `ai-employee/.agents/skills/post-to-facebook/facebook.py`（下面用 `FB` 代表它），不要自己另外写 curl。
 
-**一条规矩：打开广告，就开始花钱。学员看过 preview、知道一天花多少、说 GO，才上广告。**他一开始叫你上广告，不算 GO。
+**一条规矩：打开广告，就开始花钱。学员看过 preview、知道一天花多少、说 GO，才上广告。**他一开始叫你上广告，不算 GO；「Do the work directly」「直接做」、之前 approve 计划，也不算。做完 preview 就停：给他看，问他，结束这次的回答，等他下一句。
 
 ## 第一步：计划（Manager 做）
 
@@ -57,11 +57,11 @@ python3 FB ad --caption-file caption-a.txt --image poster-a.png --name "AW-001 -
 
 ## 第三步：他说 GO
 
-1. 刚才那两行，各加 `--live`。这时两个广告做好了，还是关着的。记下两个广告号码。
+1. 刚才那两行，各加 `--live --student-said "GO"`，引号里是他那一句的原话，不可以自己帮他填。没有给他看过，或者那一句不是 GO，程序不会做。这时两个广告做好了，还是关着的。记下两个广告号码。
 2. 马上一起打开。数目写他刚才同意的那一个：
 
 ```
-python3 FB on --ad 号码A --ad 号码B --total-daily-rm 50 --live
+python3 FB on --ad 号码A --ad 号码B --total-daily-rm 50 --live --student-said "GO"
 ```
 
 3. 数目跟他同意的不一样（例如以前的广告会一起醒来），程序不会打开：讲明是多少、有哪几个，再问一次 GO。
