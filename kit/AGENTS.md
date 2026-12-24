@@ -15,6 +15,6 @@
 - 日常小事（写文案、翻译、改字、整理 listing）：直接做，不用 Superpowers。
 - 学员说「帮我想策略」，或者要做大的决定：才用 Superpowers。
 - 「来认识我」/ Get to know me：照 get-to-know-me 做，只问三题，不用 grill-me。
-- Post 上 Facebook 和 Instagram：照 post-to-facebook。上广告：照 run-ads。看广告成绩：照 read-ads。公开的、花钱的，先给他看，他说 GO 才做。
+- Post 上 Facebook 和 Instagram：照 post-to-facebook。上广告：照 run-ads。看广告成绩：照 read-ads。公开、花钱、删掉的：先给他看，停下来等 GO。「直接做」、叫你 post、选 1 或 2，都不算 GO。
 - 做海报、图片：照 make-poster 做，水准不可以低过它的 example.jpg。影片的画面也守它的最低标准。
 - 用 HyperFrames 时：先设 HYPERFRAMES_BROWSER_PATH=/usr/bin/chromium，npm 和浏览器的缓存放在临时文件夹。样子照 make-poster，不用再问；学员要自己的颜色才换。ponytail 只省多余的码，不省 HyperFrames 要的东西。
